@@ -1,6 +1,6 @@
 package com.develop.manual.question08;
 
-import com.sun.deploy.util.StringUtils;
+//import com.sun.deploy.util.StringUtils;
 
 import java.util.Arrays;
 import java.util.List;
@@ -54,7 +54,7 @@ public class ForStringDemo {
         List<String> strings = Arrays.asList(list);
         start = System.currentTimeMillis();
         for (int i = 0; i < testTimes; i++) {
-            StringUtils.join(strings, ",");
+//            StringUtils.join(strings, ",");
         }
         end = System.currentTimeMillis();
         System.out.println("StringUtils cost: " + (double) (end - start) / 100 + "s");
