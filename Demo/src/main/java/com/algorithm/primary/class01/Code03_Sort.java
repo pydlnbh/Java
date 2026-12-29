@@ -267,7 +267,7 @@ public class Code03_Sort {
 //            selectionSortDemo(copyArray);
 //            selectionSortDemo01(copyArray);
 //            selectionSortDemo02(copyArray);
-            selectionSortDemo03(copyArray);
+            insertionSort03(copyArray);
 //            bubbleSortDemo(copyArray);
 //            bubbleSortDemo01(copyArray);
 //            bubbleSortDemo02(copyArray);
@@ -314,5 +314,140 @@ public class Code03_Sort {
             arr[i] = (int) (maxValue * Math.random());
         }
         return arr;
+    }
+
+    // 选择排序就是把数组中 i ～ n-1 中的最小值移到 i 位置，然后 i+1 ～ n-1 上继续
+    static void selectionSort01(int[] arr) {
+        if (arr == null || arr.length < 2) {
+            return;
+        }
+
+        for (int i = 0, minIndex; i < arr.length - 1; i++) {
+            minIndex = i;
+            for (int j = i + 1; j < arr.length; j++) {
+                if (arr[minIndex] > arr[j]) {
+                    minIndex = j;
+                }
+            }
+            swap(arr, minIndex, i);
+        }
+    }
+
+    // 选择排序一句话：i ～ n-1 范围上找到最小的值并放在 i 位置，然后 i+1 ～ n-1 范围上继续
+    static void selectionSort02(int[] arr) {
+        if (arr == null || arr.length < 2) {
+            return;
+        }
+
+        for (int minIndex, i = 0; i < arr.length - 1; i++) {
+            minIndex = i;
+            for (int j = i + 1; j < arr.length; j++) {
+                if (arr[j] < arr[minIndex]) {
+                    minIndex = j;
+                }
+            }
+            swap(arr, minIndex, i);
+        }
+    }
+
+    // 选择排序一句话：把 i ～ n-1 找到最小值的数移到 i 位置，然后在 i+1 ～ n-1 上继续
+    static void selectionSort03(int[] arr) {
+        if (arr == null || arr.length < 2) {
+            return;
+        }
+
+        for (int minIndex, i = 0; i < arr.length - 1; i++) {
+            minIndex = i;
+            for (int j = i + 1; j < arr.length; j++) {
+                if (arr[minIndex] > arr[j]) {
+                    minIndex = j;
+                }
+            }
+            swap(arr, minIndex, i);
+        }
+    }
+
+    // 冒泡排序：0 ～ i 范围上，相邻位置上较大的往右移，最大值移到 i 位置上，然后在 0 ～ i-1 上继续
+    static void bubbleSort01(int[] arr) {
+        if (arr == null || arr.length < 2) {
+            return;
+        }
+
+        for (int i = arr.length - 1; i >= 0; i--) {
+            for (int j = 0; j < i; j++) {
+                if (arr[j + 1] < arr[j]) {
+                    swap(arr, j, j + 1);
+                }
+            }
+        }
+    }
+
+    // 冒泡排序：0 ～ i 范围上，相邻位置上较大的往右移，最大值移到 i 位置上，然后在 0 ～ i-1 上继续
+    static void bubbleSort02(int[] arr) {
+        if (arr == null || arr.length < 2) {
+            return;
+        }
+
+        for (int i = arr.length - 1; i >= 0; i--) {
+            for (int j = 0; j < i; j++) {
+                if (arr[j] > arr[j + 1]) {
+                    swap(arr, j, j + 1);
+                }
+            }
+        }
+    }
+
+    // 冒泡排序: 0 ～ i 范围上，相邻位置较大的往后移直到移到 i 位置，然后继续在 0 ～ i-1 上继续
+    static void bubbleSort03(int[] arr) {
+        if (arr == null || arr.length < 2) {
+            return;
+        }
+
+        for (int i = arr.length - 1; i > 0; i--) {
+            for (int j = 0; j < i; j++) {
+                if (arr[j] > arr[j + 1]) {
+                    swap(arr, j, j + 1);
+                }
+            }
+        }
+    }
+
+    // 插入排序：0 ～ i 上已经有序，新来的数从右到左滑到不再最小的位置，然后继续
+    static void insertionSort01(int[] arr) {
+        if (arr == null || arr.length < 2) {
+            return;
+        }
+
+        for (int i = 1; i < arr.length; i++) {
+            for (int j = i - 1; j >= 0 && arr[j] > arr[j + 1]; j--) {
+                swap(arr, j, j + 1);
+            }
+        }
+    }
+
+    // 插入排序：0 ～ i 上已经有序，新来的数从右到左滑到不再最小的位置，然后继续
+    static void insertionSort02(int[] arr) {
+        if (arr == null || arr.length < 2) {
+            return;
+        }
+
+        for (int i = 1; i < arr.length; i++) {
+            for (int j = i - 1; j >= 0 && arr[j + 1] < arr[j]; j--) {
+                swap(arr, j, j + 1);
+            }
+        }
+    }
+
+    // 插入排序：0 ～ i 上已经有序，新来的数从右到左滑到不再最小的位置，然后继续
+    static void insertionSort03(int[] arr) {
+        if (arr == null || arr.length < 2) {
+            return;
+        }
+
+        for (int i = 1; i < arr.length; i++) {
+            for (int j = i - 1; j >= 0 && arr[j] > arr[j + 1]; j--) {
+                swap(arr, j, j + 1);
+            }
+        }
     }
 }
