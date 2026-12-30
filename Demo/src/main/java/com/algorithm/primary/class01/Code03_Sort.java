@@ -267,7 +267,9 @@ public class Code03_Sort {
 //            selectionSortDemo(copyArray);
 //            selectionSortDemo01(copyArray);
 //            selectionSortDemo02(copyArray);
-            insertionSort03(copyArray);
+//            selectionSort04(copyArray);
+//            bubbleSort04(copyArray);
+            insertionSortAddPri02(copyArray);
 //            bubbleSortDemo(copyArray);
 //            bubbleSortDemo01(copyArray);
 //            bubbleSortDemo02(copyArray);
@@ -276,6 +278,9 @@ public class Code03_Sort {
 //            insertionSortDemo02(copyArray);
             if (!isEqual(arr, copyArray)) {
                 succeed = false;
+                printArray(arr);
+                System.out.println("------");
+                printArray(copyArray);
                 break;
             }
         }
@@ -440,6 +445,78 @@ public class Code03_Sort {
 
     // 插入排序：0 ～ i 上已经有序，新来的数从右到左滑到不再最小的位置，然后继续
     static void insertionSort03(int[] arr) {
+        if (arr == null || arr.length < 2) {
+            return;
+        }
+
+        for (int i = 1; i < arr.length; i++) {
+            for (int j = i - 1; j >= 0 && arr[j] > arr[j + 1]; j--) {
+                swap(arr, j, j + 1);
+            }
+        }
+    }
+
+    // 选择排序：i ～ n-1 选出最小的数放到 i 位置，然后在 i+1 ～ n-1 上继续
+    static void selectionSort04(int[] arr) {
+        if (arr == null || arr.length < 2) {
+            return;
+        }
+
+        for (int i = 0, minIndex; i < arr.length; i++) {
+            minIndex = i;
+            for (int j = i + 1; j < arr.length; j++) {
+                if (arr[j] < arr[minIndex]) {
+                    minIndex = j;
+                }
+            }
+            swap(arr, minIndex, i);
+        }
+    }
+
+    // 冒泡排序：从 0 ～ n 遍历，相邻位置较大的数挪到后边，然后在 0 ～ n - 1 继续
+    static void bubbleSort04(int[] arr) {
+        if (arr == null || arr.length < 2) {
+            return;
+        }
+
+        for (int i = arr.length - 1; i > 0; i--) {
+            for (int j = 0; j < i; j++) {
+                if (arr[j] > arr[j + 1]) {
+                    swap(arr, j, j + 1);
+                }
+            }
+        }
+    }
+
+    // 插入排序：0 ～ i 上已经有序，新来的数从右往左滑到不小于它的数
+    static void insertionSort04(int[] arr) {
+        if (arr == null || arr.length < 2) {
+            return;
+        }
+
+        for (int i = 1; i < arr.length; i++) {
+            for (int j = i - 1; j >= 0 && arr[j] > arr[j + 1]; j--) {
+                swap(arr, j, j + 1);
+            }
+        }
+    }
+
+    // 插入排序：0 ～ i 上已经有序，新来的数从右往左滑到不大于它的数
+    static void insertionSortAddPri01(int[] arr) {
+        if (arr == null || arr.length < 2) {
+            return;
+        }
+
+        for (int i = 1; i < arr.length; i++) {
+            for (int j = i - 1; j >= 0 && arr[j] > arr[j + 1]; j--) {
+                swap(arr, j, j + 1);
+            }
+        }
+    }
+
+
+    // 插入排序：从 0 ～ i 上已经有序，新来的数从右往左滑到不大于它的数，保持 0 ～ i 有序，然后继续 0 ～ i+1
+    static void insertionSortAddPri02(int[] arr) {
         if (arr == null || arr.length < 2) {
             return;
         }

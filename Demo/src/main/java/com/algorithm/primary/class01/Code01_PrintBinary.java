@@ -38,7 +38,7 @@ public class Code01_PrintBinary {
     public static void main(String[] args) {
         print(5);
         int num = 5;
-        printBinary02(num);
+        printBinary03(num);
         System.out.println();
         System.out.println("---------");
         String binary = binary(num);
@@ -91,6 +91,12 @@ public class Code01_PrintBinary {
     }
 
     static void printBinary02(int num) {
+        for (int i = 31; i >= 0; i--) {
+            System.out.print((num & (1 << i)) == 0 ? 0 : 1);
+        }
+    }
+
+    static void printBinary03(int num) {
         for (int i = 31; i >= 0; i--) {
             System.out.print((num & (1 << i)) == 0 ? 0 : 1);
         }
